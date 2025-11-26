@@ -3,10 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>PT Nazla Beauty</title>
+
     <style>
-        /*  Ini adalah internal Css */
-    
+        /* Internal CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
         header {
             background-color: rgb(231, 200, 140);
             text-align: center;
@@ -18,13 +25,17 @@
             background-color: bisque;
             text-align: center;
             padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         nav a {
-            text-decoration : bisque;
-            color:rgb(157, 153, 153);
+            text-decoration: none;
+            color: rgb(88, 86, 86);
             margin: 0 15px;
             font-weight: bold;
+            font-size: 16px;
         }
 
         nav a:hover {
@@ -32,111 +43,153 @@
             color: black;
         }
 
+        /* 🔹 HERO SECTION (background tetap saat scroll) */
         .hero {
-            text-align: center;
-            padding: 5px 0;
-            height: 600px;
-            color:bisque;
-            background-color:rgb(153, 153, 153);
-            text-shadow: 2px 2px 10px #000;
-            background: url("beauty_model.PNG")
-            no-repeat center center/cover;
-            align-items:center;
-            justify-content: center;
-            display: flex;
-            font-size: 30px;
-        }
+        text-align: center;
+        height: 100vh; /* lebih fleksibel daripada 600px */
+        background-image: url("img/beauty_model.PNG"); /* pastikan file sesuai */
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: bisque;
+        font-size: 35px;
+        text-shadow: 2px 2px 10px #000;
+        padding: 20px;
+        background-color: #222; /* fallback jika gambar gagal load */
+    }
+
 
         .container {
-            width: 80%;
+            width: 90%;
             margin: auto;
-            overflow: hidden;
-            padding: 20px 0;
+            padding: 30px 0;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gallery img {
+            width: 250px;
+            height: 180px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.3);
+            object-fit: cover;
+            transition: transform .3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.08);
         }
 
         .services {
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            justify-content: center;
             gap: 20px;
+            flex-wrap: wrap;
         }
 
         .service {
-            flex: 1;
-            min-width: 250px;
+            flex: 1 1 250px;
+            max-width: 300px;
             background: #f4f4f4;
             padding: 20px;
             border-radius: 10px;
             text-align: center;
-            box-shadow: 0 0 5px rgba (0,0,0.1)
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
         }
 
-        .service h3{
-            color:rgb(223, 104, 124);
+        .service h3 {
+            color: rgb(223, 104, 124);
         }
 
-        form{
-            background-color: #f4f4f4;
+        form {
+            background: #f4f4f4;
             padding: 20px;
             border-radius: 10px;
         }
 
-        input,
-        textarea {
-            width : 98%;
-            padding: 10px;
+        input, textarea {
+            width: 100%;
             margin: 10px 0;
+            padding: 10px;
             border: 1px solid #ccc;
             border-radius: 5px;
         }
 
-        button{
+        button {
             background: #046eaf;
-            color: white;
-            border: none;
             padding: 10px 20px;
+            color: #fff;
             border-radius: 5px;
-            cursor : pointer ;
+            cursor: pointer;
+            border: none;
+            margin-right: 10px;
         }
 
         button:hover {
-            background:#a90390;
+            background: #a90390;
         }
 
-        footer{
+        footer {
             text-align: center;
             background: #333;
             color: white;
-            padding: 10px 0;
-            margin-top: 30px;
+            padding: 12px 0;
         }
 
-        gallery {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
+        /* 🔹 RESPONSIVE */
+        @media (max-width: 768px) {
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+            .hero {
+                font-size: 26px;
+                min-height: 45vh;
+                padding: 20px;
+                background-attachment: scroll; /* Fix bug di HP */
+            }
+            .gallery img {
+                width: 45%;
+                height: 160px;
+            }
+        }
 
-    .gallery img {
-        width: 297px;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 10px;
-        box-shadow: 0 0 8px rgba(0,0,0,0.3);
-        transition: transform 0.3s;
-    }
+        @media (max-width: 480px) {
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            nav a {
+                font-size: 13px;
+            }
+            .hero {
+                font-size: 22px;
+                min-height: 40vh;
+            }
+            .gallery img {
+                width: 100%;
+                height: 180px;
+            }
+        }
 
-    .gallery img:hover {
-        transform:scale(1.2);
-    }
     </style>
 </head>
 <body>
+
     <header>
         <h1>Selamat Datang Di PT Nazla Beauty</h1>
-        <p>Kami pastikan setiap tetes produk Nazla Beauty memberikan hasil yang nyata dan yang pastinya aman.Temukan koleksi lengkap produk kami dan biarkan kecantikan alami anda bersinar tanpa batas</p>
+        <p>Produk kecantikan aman dan hasil nyata! ✨</p>
     </header>
+
     <nav>
         <a href="#beranda">Beranda</a>
         <a href="#tentang">Tentang</a>
@@ -147,7 +200,7 @@
     <section class="hero" id="beranda">
         <h1>Selamat Datang di Website Kami</h1>
     </section>
-    
+
     <section class="container" id="tentang">
         <h2 style="text-align: center;">Tentang Kami</h2>
         <p style="text-align: center; margin-bottom: 20px;">
@@ -155,16 +208,15 @@
         </p>
 
         <div class="gallery">
-            <img src="SKINCARE1.PNG"Foto 1>
-            <img src="https://images.unsplash.com/photo-1762760625095-a8401a4206ed?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Foto 2">
-            <img src="SKINCARE2.PNG" alt="Foto 3">
-            <img src="SKINCARE3.PNG" alt="Foto 4">
+            <img src="img/SKINCARE1.PNG" alt="Foto 1">
+            <img src="https://images.unsplash.com/photo-1762760625095-a8401a4206ed?q=80" alt="Foto 2">
+            <img src="img/SKINCARE2.PNG" alt="Foto 3">
+            <img src="img/SKINCARE3.PNG" alt="Foto 4">
         </div>
     </section>
 
-
     <section class="container" id="layanan">
-        <h2 style="text-align: center;">Layanan Kami</h2>
+        <h2 style="text-align: center; padding: 10px;">Layanan Kami</h2>
         <div class="services">
             <div class="service">
                 <h3>Perawatan Wajah</h3>
@@ -176,31 +228,31 @@
             </div>
             <div class="service">
                 <h3>Perawatan Rambut</h3>
-                <p>Hair Spa, Creambath, Hair Mask, Hair Coloring & Treatment Rontok</p>
+                <p>Hair Spa, Creambath, Hair Mask & Hair Coloring</p>
             </div>
         </div>
     </section>
+
     <section class="container" id="kontak">
-        <h2 style="text-align: center">Hubungi Kami</h2>
-        <form action="">
+        <h2 style="text-align: center; padding: 10px;">Hubungi Kami</h2>
+        <form>
             <label>Nama</label>
-            <input type="text" placeholder="Masukan Nama Anda"/>
+            <input type="text" placeholder="Masukan Nama Anda">
             <label>Email</label>
-            <input type="email" placeholder="Masukan Email Anda"/>
-             <label>Product</label>
-            <input type="text" placeholder="Mau beli yang mana CEPETTT!!!"/>
-            <label>Pesan
-                <textarea rows="5" placeholder="Tulis pesan anda disini"></textarea>
-                <button type="Submit">Kirim</button>
-                <button type="Submit">Engga ya</button>
-            </label>
+            <input type="email" placeholder="Masukan Email Anda">
+            <label>Produk</label>
+            <input type="text" placeholder="Produk yang ingin dibeli">
+            <label>Pesan</label>
+            <textarea rows="5" placeholder="Tulis pesan anda disini"></textarea>
+
+            <button type="submit">Kirim</button>
+            <button type="reset">Batal</button>
         </form>
     </section>
 
     <footer>
-        <a href="#beranda"style="color: white; text-decoration: none;">
-            <p> &copy; Copyright 😜🤸‍♀️🆖🆗 2025 PT Doa Ibu </p>
-        </a>
+        <p>© 2025 PT Doa Ibu</p>
     </footer>
+
 </body>
 </html>
